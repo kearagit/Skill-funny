@@ -1,0 +1,62 @@
+name: Render Khmer Stickman Video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'skits/**'
+      - 'stickman-km/**'
+      - 'run_km_video.sh'
+      - '.github/workflows/render-km-video.yml'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install system dependencies (ffmpeg + Noto Khmer fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pillow numpy edge-tts
+
+      - name: Ensure NotoSansKhmer-Bold.ttf
+        run: |
+          mkdir -p stickman-km/fonts
+          curl -fsSL -o stickman-km/fonts/NotoSansKhmer-Bold.ttf \
+            https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSansKhmer/NotoSansKhmer-Bold.ttf
+
+      - name: Render Khmer video with Edge TTS voiceover and subtitles
+        run: |
+          python3 stickman-km/engine/render.py skits/raise-day-km.json --voice free --out out/raise-day-km.mp4
+          ls -lh out/
+
+      - name: Verify video and audio
+        run: |
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/raise-day-km.mp4
+          ffmpeg -i out/raise-day-km.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume" || true
+
+      - name: Extract verification frame
+        run: |
+          ffmpeg -y -v error -ss 1.5 -i out/raise-day-km.mp4 -frames:v 1 out/verify-frame.png
+
+      - name: Upload rendered video and subtitles
+        uses: actions/upload-artifact@v4
+        with:
+          name: khmer-stickman-video
+          path: |
+            out/raise-day-km.mp4
+            out/raise-day-km.srt
+            out/verify-frame.png
+          if-no-files-found: error

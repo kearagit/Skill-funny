@@ -1,0 +1,74 @@
+{
+  "title": "សុំឡើងប្រាក់ខែ",
+  "scene": "office",
+  "voice": "free",
+  "end_shot": "wide",
+  "endcard": true,
+  "endcard_text": "តាមដានសម្រាប់ភាគ ២",
+  "handle": "@khmer_skit",
+  "tail": 1.3,
+  "caption_y": 0.72,
+  "cast": {
+    "sokha": {
+      "outfit": "casual",
+      "shirt": "#3fa34d",
+      "pants": "#2f4f8f",
+      "voice": {
+        "free": "km-KH-PisethNeural",
+        "rate": "+8%"
+      }
+    },
+    "boss": {
+      "outfit": "suit",
+      "voice": {
+        "free": "km-KH-SreymomNeural",
+        "rate": "+6%"
+      }
+    }
+  },
+  "lines": [
+    {
+      "who": "sokha",
+      "say": "បង! ខ្ញុំចង់សុំ *ឡើងប្រាក់ខែ!*",
+      "face": "normal",
+      "pose": "idle",
+      "shot": "wide",
+      "react": { "boss": "smug" }
+    },
+    {
+      "who": "boss",
+      "say": "ឲ្យបង *បី* ហេតុផលមក!",
+      "face": "smug",
+      "pose": "hips",
+      "shot": "close"
+    },
+    {
+      "who": "sokha",
+      "say": "ថ្លៃផ្ទះ។ ថ្លៃបាយ។ ហើយ *វិក្កយបត្រ* ទូរស័ព្ទ!",
+      "face": "sad",
+      "pose": "shrug",
+      "shot": "medium",
+      "mark": "sweat"
+    },
+    {
+      "who": "boss",
+      "say": "នោះក៏ជា ហេតុផល *របស់បង* ដែរ!",
+      "face": "sad",
+      "pose": "facepalm",
+      "shot": "close",
+      "shake": true,
+      "flash": true,
+      "sfx": "boing",
+      "react": { "sokha": { "face": "shock", "mark": "?" } }
+    },
+    {
+      "who": "sokha",
+      "say": "អញ្ចឹងយើង *ក្រ* ដូចគ្នាហ្មង?",
+      "face": "shock",
+      "pose": "up",
+      "shot": "wide",
+      "after_sfx": "drum",
+      "react": { "boss": { "face": "sad", "pose": "shrug", "mark": "sweat" } }
+    }
+  ]
+}
